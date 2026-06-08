@@ -1,0 +1,92 @@
+.headerContainer {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-800);
+}
+
+.headerSubjectContainer {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-300);
+}
+
+.headerSubjectImgContainer {
+  width: 5.6rem;
+  height: 5.6rem;
+  border-radius: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.headerSubjectImg {
+  width: 100%;
+  height: 100%;
+  padding: var(--spacing-100);
+  object-fit: contain;
+}
+
+.headerToggleContainer {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-200);
+}
+
+/* --- TOGGLE MECHANISM --- */
+.toggleLabel {
+  position: relative;
+  display: inline-block;
+  width: 4.8rem;
+  height: 2.8rem;
+  cursor: pointer;
+}
+
+.toggleCheckbox {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggleSlider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--purple-600);
+  border-radius: 3rem;
+}
+
+.toggleSlider:before {
+  content: "";
+  position: absolute;
+  height: 2rem;
+  width: 2rem;
+  left: 0.4rem;
+  bottom: 0.4rem;
+  background-color: var(--white);
+  border-radius: 50%;
+  transition: 0.4s;
+}
+
+.toggleCheckbox:checked + .toggleSlider:before {
+  transform: translateX(2rem);
+}
+
+/* --- DARK MODE --- */
+:global(body.dark-mode) .headerSubjectText {
+  color: var(--white);
+}
+
+:global(body.dark-mode) .toggleImg {
+  filter: brightness(0) invert(1);
+}
+
+@media (max-width: 48em) {
+  .headerContainer {
+    margin-bottom: var(--spacing-600);
+  }
+}

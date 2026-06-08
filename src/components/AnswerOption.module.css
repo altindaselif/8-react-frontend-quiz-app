@@ -1,0 +1,124 @@
+.answerOptionButton {
+  width: 100%;
+  background-color: var(--white);
+  border: 0.3rem solid transparent;
+  border-radius: 2.4rem;
+  transition: all 0.3s ease;
+  padding: var(--spacing-300);
+
+  display: grid;
+  grid-template-columns: auto 1fr 4rem;
+  align-items: center;
+  gap: var(--spacing-200);
+  min-height: 7.2rem;
+  text-align: left;
+}
+
+.answerOption {
+  width: 5.6rem;
+  height: 5.6rem;
+  color: var(--grey-500);
+  background-color: var(--grey-50);
+  border-radius: 0.8rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.answerOptionButton:not(:disabled):hover,
+.answerOptionButton.selected {
+  border: 0.3rem solid var(--purple-600);
+}
+
+.answerOptionButton:not(:disabled):hover .answerOption,
+.answerOptionButton.selected .answerOption {
+  background-color: var(--purple-600);
+  color: var(--white);
+}
+
+.answerOptionButton:disabled {
+  cursor: default;
+}
+
+.answerOptionButton.correct {
+  border: 0.3rem solid var(--green-500);
+}
+
+.answerOptionButton.correct .answerOption {
+  background-color: var(--green-500);
+  color: var(--white);
+}
+
+.answerOptionButton.incorrect {
+  border: 0.3rem solid var(--red-500);
+}
+
+.answerOptionButton.incorrect .answerOption {
+  background-color: var(--red-500);
+  color: var(--white);
+}
+
+.answerOptionButton.showCorrect .correctIcon {
+  display: block;
+}
+
+.answerText {
+  font-size: 2.2rem;
+  line-height: 1.2;
+}
+
+/* --- ICON MECHANIC --- */
+.statusIcon {
+  width: 4rem;
+  height: 4rem;
+  display: none;
+}
+
+.answerOptionButton.correct .correctIcon {
+  display: block;
+}
+
+.answerOptionButton.incorrect .incorrectIcon {
+  display: block;
+}
+
+/* --- DARK MODE --- */
+:global(body.dark-mode) .answerOptionButton {
+  background-color: var(--blue-850);
+}
+
+:global(body.dark-mode) .answerText {
+  color: var(--white);
+}
+
+@media (max-width: 48em) {
+  .answerOptionButton {
+    padding: var(--spacing-200);
+  }
+}
+
+@media (max-width: 24em) {
+  .answerOptionButton {
+    grid-template-columns: auto 1fr 3.2rem;
+    gap: var(--spacing-200);
+    border-radius: 1.2rem;
+    padding: var(--spacing-200);
+  }
+
+  .answerOption {
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .answerText {
+    font-size: 1.6rem;
+  }
+
+  .statusIcon {
+    width: 3.2rem;
+    height: 3.2rem;
+    display: none;
+  }
+}

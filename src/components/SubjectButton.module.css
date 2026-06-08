@@ -1,0 +1,53 @@
+.subjectOptionButton {
+  width: 100%;
+  background-color: var(--white);
+  border: 0.3rem solid transparent;
+  border-radius: 2.4rem;
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+  padding: var(--spacing-300);
+
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-400);
+
+  font: inherit;
+  color: inherit;
+}
+
+.subjectOptionImg {
+  width: 5.6rem;
+  height: 5.6rem;
+  border-radius: 0.8rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.subjectOptionButton:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.subjectOptionButton:hover {
+  border: 0.3rem solid var(--purple-600);
+}
+
+.subjectOptionButton.selected {
+  border: 0.3rem solid var(--purple-600);
+}
+
+/* --- DARK MODE --- */
+:global(body.dark-mode) .subjectOptionButton {
+  background-color: var(--blue-850);
+}
+
+@media (max-width: 24em) {
+  .subjectOptionButton {
+    border-radius: 1.2rem;
+    padding: var(--spacing-200);
+    gap: var(--spacing-200);
+  }
+}

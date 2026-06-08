@@ -1,0 +1,141 @@
+.scorePage {
+  width: 100%;
+}
+
+.outroContainer {
+  width: 50%;
+}
+
+.outroHeading1 {
+  font: var(--tp-2l);
+}
+
+.outroHeading2 {
+  font: var(--tp-2m);
+}
+
+.scoreContainer {
+  width: 50%;
+}
+
+.scoreCardContainer {
+  width: 56.4rem;
+
+  background-color: var(--white);
+  border-radius: 2.4rem;
+  padding: var(--spacing-600);
+}
+
+.scoreSubjectContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-300);
+  margin-bottom: var(--spacing-500);
+}
+
+.scoreSubjectImgContainer {
+  width: 5.6rem;
+  height: 5.6rem;
+  border-radius: 0.8rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scoreText {
+  font: var(--tp-1);
+  text-align: center;
+}
+
+.scoreTotal {
+  color: var(--grey-500);
+  font: var(--tp-5r);
+  text-align: center;
+}
+
+.playAgainButton {
+  width: 100%;
+  color: var(--white);
+  border: 0.3rem solid transparent;
+  border-radius: 2.4rem;
+  transition: all 0.3s ease;
+  padding: var(--spacing-300);
+  font: inherit;
+  background-color: var(--purple-600);
+  margin: var(--spacing-200) 0 var(--spacing-400) 0;
+}
+
+.playAgainButton:hover {
+  background-color: var(--purple-600-hover);
+}
+
+/* --- DARK MODE --- */
+:global(body.dark-mode) .scoreCardContainer {
+  background-color: var(--blue-850);
+}
+
+:global(body.dark-mode) .scoreText {
+  color: var(--white);
+}
+
+:global(body.dark-mode) .scoreTotal {
+  color: var(--blue-300);
+}
+
+@media (max-width: 48em) {
+  .outroContainer,
+  .scoreContainer,
+  .scoreCardContainer {
+    width: 100%;
+  }
+
+  .scoreTotal {
+    font: var(--tp-5m);
+  }
+
+  .playAgainButton {
+    margin-top: var(--spacing-400);
+  }
+}
+
+@media (max-width: 24em) {
+  .outroHeading1 {
+    font: var(--tp-2l-mobile);
+  }
+
+  .outroHeading2 {
+    font: var(--tp-2m-mobile);
+  }
+
+  .scoreCardContainer {
+    border-radius: 1.2rem;
+    padding: var(--spacing-400);
+  }
+
+  .scoreSubjectContainer {
+    gap: var(--spacing-200);
+    margin-bottom: var(--spacing-200);
+  }
+
+  .scoreSubjectImgContainer {
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .scoreSubjectImg {
+    width: 2.8rem;
+    height: 2.8rem;
+  }
+
+  .scoreText {
+    font: var(--tp-1-mobile);
+    margin-bottom: var(--spacing-200);
+  }
+
+  .playAgainButton {
+    border-radius: 1.2rem;
+    margin-top: var(--spacing-200);
+  }
+}

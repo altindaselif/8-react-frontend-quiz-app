@@ -1,0 +1,148 @@
+.questionPage {
+  width: 100%;
+}
+
+.questionContainer {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+}
+
+.questionNumberSentence {
+  color: var(--grey-500);
+  font: var(--tp-6);
+  font-style: italic;
+  display: inline-block;
+  margin-bottom: var(--spacing-300);
+}
+
+.questionText {
+  font: var(--tp-3);
+  margin-bottom: 10rem;
+}
+
+/* --- PROGRESS BAR --- */
+.progressContainer {
+  width: 100%;
+  height: 1.6rem;
+  background-color: var(--white);
+  border-radius: 999px;
+  padding: 0.4rem;
+  margin-top: auto;
+}
+
+.progressFill {
+  height: 100%;
+  background-color: var(--purple-600);
+  border-radius: 999px;
+  transition: width 0.4s ease-in-out;
+}
+/* --- PROGRESS BAR --- */
+
+.answerContainer {
+  width: 50%;
+}
+
+.answerOptionsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-200);
+}
+
+.answerOptionsContainer.disabled {
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.submitButton {
+  color: var(--white);
+  font: inherit;
+  background-color: var(--purple-600);
+  margin: var(--spacing-200) 0 var(--spacing-400) 0;
+  width: 100%;
+  border: 0.3rem solid transparent;
+  border-radius: 2.4rem;
+  transition: all 0.3s ease;
+  padding: var(--spacing-300);
+}
+
+.submitButton:hover {
+  background-color: var(--purple-600-hover);
+}
+
+.errorMessageContainer {
+  display: flex;
+  visibility: hidden;
+  min-height: 4rem;
+  gap: var(--spacing-100);
+  align-items: center;
+  justify-content: center;
+}
+
+.errorMessageContainer.show {
+  visibility: visible;
+}
+
+.errorMessageIcon {
+  width: 4rem;
+  height: 4rem;
+}
+
+.errorMessageText {
+  color: var(--red-500);
+  font: var(--tp-5r);
+}
+
+/* --- DARK MODE --- */
+:global(body.dark-mode) .progressContainer {
+  background-color: var(--blue-850);
+}
+
+:global(body.dark-mode) .questionText,
+:global(body.dark-mode) .errorMessageText {
+  color: var(--white);
+}
+
+:global(body.dark-mode) .questionNumberSentence {
+  color: var(--blue-300);
+}
+
+@media (max-width: 48em) {
+  .questionContainer {
+    width: 100%;
+  }
+
+  .questionNumberSentence {
+    font-style: italic;
+  }
+
+  .questionText {
+    margin-bottom: var(--spacing-500);
+  }
+
+  .answerContainer {
+    width: 100%;
+  }
+}
+
+@media (max-width: 24em) {
+  .questionNumberSentence {
+    font: var(--tp-5-mobile);
+    font-style: italic;
+    margin-bottom: var(--spacing-200);
+  }
+
+  .questionText {
+    font: var(--tp-3-mobile);
+    margin-bottom: var(--spacing-300);
+  }
+
+  .submitButton {
+    border-radius: 1.2rem;
+  }
+
+  .errorMessageText {
+    color: var(--red-500);
+    font: var(--tp-4-mobile);
+  }
+}
